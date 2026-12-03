@@ -1,17 +1,48 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Suivi Mazout & Pellets</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#182235;font:16px Arial,sans-serif}header{background:#17365d;color:white;padding:22px}main{max-width:950px;margin:18px auto;padding:0 12px}.cards,.forms{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.cards{grid-template-columns:repeat(5,1fr)}.panel,.metric{background:white;border:1px solid #e2e7ef;border-radius:13px;padding:16px;margin-bottom:12px}.metric small{display:block;color:#667085}.metric strong{font-size:22px}h2{font-size:18px;margin:0 0 12px}label{display:block;font-weight:bold;font-size:13px;margin:10px 0 5px}input{width:100%;padding:11px;border:1px solid #ccd4e0;border-radius:8px;font-size:16px}button{padding:11px 14px;border:0;border-radius:8px;background:#2457d6;color:white;font-weight:bold;margin-top:12px}button.alt{background:#e8eef8;color:#17365d}button.del{background:#fff0f0;color:#a21b1b}table{width:100%;border-collapse:collapse;min-width:700px;background:white}th,td{text-align:left;padding:11px;border-bottom:1px solid #e5e9f0;font-size:14px}th{background:#edf1f7}.scroll{overflow:auto;border-radius:10px}.barrow{display:grid;grid-template-columns:58px 1fr 110px;gap:9px;align-items:center;font-size:13px;margin:7px 0}.bartrack{height:17px;background:#edf1f7;border-radius:5px;overflow:hidden}.bar{height:100%;border-radius:4px}.bar.oil{background:#e87500}.bar.pellet{background:#2457d6}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#344054;margin:10px 0}.legend span:before{content:'';display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:7px;vertical-align:-2px;background:#e87500}.legend .pelletkey:before{background:#2457d6}.muted{color:#667085;font-size:12px}.yearnav{display:flex;align-items:center;justify-content:center;gap:18px;margin:12px 0 18px}.yearnav strong{font-size:25px;min-width:76px;text-align:center}.usebtn{background:#e5f5e9;color:#176534}.usedbtn{background:#e8eef8;color:#17365d}.period{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.period label{margin-top:0}.period input{background:#fff}.summarycards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.summarycard{border:1px solid #dfe5ee;border-radius:11px;padding:13px;background:#f8fafc}.summarycard small{display:block;color:#667085;font-size:12px}.summarycard strong{display:block;font-size:19px;margin-top:5px}.fuelrow{padding:10px 0;border-bottom:1px solid #e8edf3}.fuelrow:last-child{border-bottom:0}.fuelname{font-weight:bold;font-size:14px;margin-bottom:6px}.fuelname.oil{color:#b85b00}.fuelname.pellet{color:#2457d6}.diff-good{color:#16703a;font-weight:bold}.diff-bad{color:#b42318;font-weight:bold}.synth-actions{display:flex;gap:8px;flex-wrap:wrap}.synth-actions button{flex:1}.synth-note{background:#f4f7fb;border-left:4px solid #2457d6;padding:12px;border-radius:7px;margin-top:14px;font-size:13px;line-height:1.45}@media(max-width:650px){.forms{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.period{grid-template-columns:1fr}.summarycards{grid-template-columns:1fr}.synth-actions button{width:100%}}
+*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#182235;font:16px Arial,sans-serif}header{background:#17365d;color:white;padding:22px}main{max-width:950px;margin:18px auto;padding:0 12px}.cards,.forms{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.cards{grid-template-columns:repeat(5,1fr)}.panel,.metric{background:white;border:1px solid #e2e7ef;border-radius:13px;padding:16px;margin-bottom:12px}.metric small{display:block;color:#667085}.metric strong{font-size:22px}h2{font-size:18px;margin:0 0 12px}label{display:block;font-weight:bold;font-size:13px;margin:10px 0 5px}input,select{display:block;width:100%;max-width:100%;min-width:0;padding:11px;border:1px solid #ccd4e0;border-radius:8px;font-size:16px} .panel,.metric,.forms>section,.scroll{min-width:0;max-width:100%}button{padding:11px 14px;border:0;border-radius:8px;background:#2457d6;color:white;font-weight:bold;margin-top:12px}button.alt{background:#e8eef8;color:#17365d}button.del{background:#fff0f0;color:#a21b1b}table{width:100%;border-collapse:collapse;min-width:700px;background:white}th,td{text-align:left;padding:11px;border-bottom:1px solid #e5e9f0;font-size:14px}th{background:#edf1f7}.scroll{overflow:auto;border-radius:10px}.barrow{display:grid;grid-template-columns:58px 1fr 110px;gap:9px;align-items:center;font-size:13px;margin:7px 0}.bartrack{height:17px;background:#edf1f7;border-radius:5px;overflow:hidden}.bar{height:100%;border-radius:4px}.bar.oil{background:#e87500}.bar.pellet{background:#2457d6}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#344054;margin:10px 0}.legend span:before{content:'';display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:7px;vertical-align:-2px;background:#e87500}.legend .pelletkey:before{background:#2457d6}.muted{color:#667085;font-size:12px}.yearnav{display:flex;align-items:center;justify-content:center;gap:18px;margin:12px 0 18px}.yearnav strong{font-size:25px;min-width:76px;text-align:center}.usebtn{background:#e5f5e9;color:#176534}.usedbtn{background:#e8eef8;color:#17365d}.period{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.period label{margin-top:0}.period input{background:#fff}.summarycards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.summarycard{border:1px solid #dfe5ee;border-radius:11px;padding:13px;background:#f8fafc}.summarycard small{display:block;color:#667085;font-size:12px}.summarycard strong{display:block;font-size:19px;margin-top:5px}.fuelrow{padding:10px 0;border-bottom:1px solid #e8edf3}.fuelrow:last-child{border-bottom:0}.fuelname{font-weight:bold;font-size:14px;margin-bottom:6px}.fuelname.oil{color:#b85b00}.fuelname.pellet{color:#2457d6}.diff-good{color:#16703a;font-weight:bold}.diff-bad{color:#b42318;font-weight:bold}.synth-actions{display:flex;gap:8px;flex-wrap:wrap}.synth-actions button{flex:1}.synth-note{background:#f4f7fb;border-left:4px solid #2457d6;padding:12px;border-radius:7px;margin-top:14px;font-size:13px;line-height:1.45}@media(max-width:650px){.forms{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.period{grid-template-columns:1fr}.summarycards{grid-template-columns:1fr}.synth-actions button{width:100%}}
+
+/* iPhone : historique en fiches lisibles, sans tableau coupé horizontalement */
+.history-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.history-heading h2{margin:0}
+.history-tools{display:flex;gap:6px;flex-wrap:wrap;max-width:100%}
+.history-tools button{font-size:12px;padding:9px 10px;margin-top:8px}
+.history-actions{display:flex;gap:8px;flex-wrap:wrap}
+.history-actions button{margin-top:0}
+@media(max-width:650px){
+ body{overflow-x:hidden}
+ main{width:100%;max-width:100%;padding:0 12px}
+ header{padding:18px 16px}
+ header h1{font-size:25px;line-height:1.2}
+ .scroll{overflow:visible;width:100%}
+ .scroll table{width:100%;min-width:0!important;table-layout:fixed;border-collapse:separate;border-spacing:0 10px;background:transparent}
+ .scroll thead{display:none}
+ .scroll tbody{display:block;width:100%}
+ .scroll tr{display:block;width:100%;background:#fff;border:1px solid #e2e7ef;border-radius:12px;margin:0 0 12px;padding:7px 12px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+ .scroll td{display:grid;grid-template-columns:minmax(112px,42%) minmax(0,1fr);gap:8px;align-items:center;width:100%;padding:9px 2px;border-bottom:1px solid #edf0f4;font-size:14px;overflow-wrap:anywhere}
+ .scroll td:last-child{border-bottom:0}
+ .scroll td:before{content:attr(data-label);font-weight:700;color:#667085;font-size:12px}
+ .scroll td[colspan]:before{content:none}
+ .history-actions{grid-column:1/-1}
+ .history-actions button{flex:1}
+ input,select{width:100%!important;max-width:100%!important;min-width:0!important}
+ .period>div{min-width:0;width:100%}
+ .period input{font-size:16px}
+ .history-tools{width:100%}
+ .history-tools button{flex:1}
+}
+
 </style></head><body><header><h1>🔥 Suivi Mazout & Pellets</h1><div>Enregistre les livraisons, quantités, dates et prix.</div></header><main>
 <section class="panel" style="margin-bottom:12px"><label for="dashboardYear">Année affichée</label><select id="dashboardYear" onchange="draw()" style="width:100%;padding:12px;border:1px solid #ccd4e0;border-radius:8px;font-size:17px;font-weight:bold;background:#fff"></select></section>
 <div class="cards"><div class="metric"><small>Total dépensé de l’année</small><strong id="spent">0,00 €</strong></div><div class="metric"><small>Dépenses mazout</small><strong id="oilSpent">0,00 €</strong></div><div class="metric"><small>Dépenses pellets</small><strong id="pelletSpent">0,00 €</strong></div><div class="metric"><small>Mazout enregistré</small><strong id="litres">0 L</strong></div><div class="metric"><small>Sacs de pellets</small><strong id="bags">0 sac</strong></div></div>
 <div class="forms">
 <section class="panel"><h2>🛢️ Livraison de mazout</h2><label>Date</label><input id="od" type="date"><label>Quantité (litres)</label><input id="oq" type="number" min="0" placeholder="Ex. 1000"><label>Prix total (€)</label><input id="op" type="number" min="0" step=".01" placeholder="Ex. 1300"><button onclick="add('Mazout')">Ajouter le mazout</button></section>
 <section class="panel"><h2>🪵 Livraison de pellets</h2><label>Date</label><input id="pd" type="date"><label>Nombre de sacs</label><input id="pq" type="number" min="1" step="1" placeholder="Ex. 66"><label>Prix total (€)</label><input id="pp" type="number" min="0" step=".01" placeholder="Ex. 350"><button onclick="add('Pellets')">Ajouter les pellets</button></section></div>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2>Historique détaillé</h2><div><button class="alt" onclick="backup()">Exporter sauvegarde</button><button class="alt" onclick="document.getElementById('importFile').click()">Importer sauvegarde</button><input id="importFile" type="file" accept=".json,application/json" style="display:none" onchange="restoreBackup(event)"><button class="alt" onclick="csv()">Télécharger CSV</button><button class="alt" onclick="print()">Imprimer</button></div></div>
+<div class="history-heading"><h2>Historique détaillé</h2><div class="history-tools"><button class="alt" onclick="backup()">Exporter sauvegarde</button><button class="alt" onclick="document.getElementById('importFile').click()">Importer sauvegarde</button><input id="importFile" type="file" accept=".json,application/json" style="display:none" onchange="restoreBackup(event)"><button class="alt" onclick="csv()">Télécharger CSV</button><button class="alt" onclick="print()">Imprimer</button></div></div>
 <div class="scroll"><table><thead><tr><th>Date</th><th>Combustible</th><th>Quantité</th><th>Prix total</th><th>Prix au litre / sac</th><th>Action</th></tr></thead><tbody id="body"></tbody></table></div>
 <section class="panel" id="synthesisPanel" style="margin-top:18px">
 <h2>📊 Synthèse chauffage – comparaison</h2>
-<p class="muted">Choisis une période, même sur plusieurs années. Les dépenses sont classées selon la date des livraisons et la consommation selon la date où tu as appuyé sur « Utiliser ».</p>
+<p class="muted">Choisis une période, même sur plusieurs années. Les dépenses sont classées selon la date des livraisons et la consommation rattachées à l’année de la livraison, même si tu appuies sur « Utiliser » plus tard.</p>
 <div class="period">
  <div><label for="synthFrom">Du</label><input id="synthFrom" type="date" onchange="drawAnnual()"></div>
  <div><label for="synthTo">Au</label><input id="synthTo" type="date" onchange="drawAnnual()"></div>
@@ -40,7 +71,7 @@ function add(t){let a=t==='Mazout'?'o':'p',d=document.getElementById(a+'d').valu
 function del(i){if(confirm('Supprimer cette livraison ?')){data.splice(i,1);persist()}}
 function toggleUsed(i){const x=data[i];if(!x)return;if(x.used){if(!confirm('Annuler le statut « Utilisé » ?'))return;x.used=false;x.usedDate=null;}else{x.used=true;x.usedDate=today;}persist()}
 function updateDashboardYears(){
- const years=new Set([String(new Date().getFullYear()),...data.map(x=>x.d.slice(0,4)),...data.filter(x=>x.used&&x.usedDate).map(x=>x.usedDate.slice(0,4)),...usage.map(x=>x.d.slice(0,4))]);
+ const years=new Set([String(new Date().getFullYear()),...data.map(x=>x.d.slice(0,4)),...usage.map(x=>x.d.slice(0,4))]);
  const sorted=[...years].filter(Boolean).sort((a,b)=>Number(b)-Number(a));
  const sel=document.getElementById('dashboardYear');
  const current=sel.value||String(selectedYear);
@@ -50,7 +81,7 @@ function updateDashboardYears(){
 }
 function draw(){
  updateDashboardYears();
- body.innerHTML=data.length?data.map((x,i)=>`<tr><td>${new Date(x.d+'T12:00:00').toLocaleDateString('fr-BE')}</td><td>${x.t}</td><td>${x.q} ${x.t==='Mazout'?'L':'sac(s)'}</td><td>${eur(x.v)}</td><td>${eur(x.v/x.q)}</td><td><button class="${x.used?'usedbtn':'usebtn'}" onclick="toggleUsed(${i})">${x.used?'Utilisé ✓':'Utiliser'}</button><button class="del" onclick="del(${i})">Supprimer</button></td></tr>`).join(''):'<tr><td colspan="6">Aucune livraison enregistrée.</td></tr>';
+ body.innerHTML=data.length?data.map((x,i)=>`<tr><td data-label="Date">${new Date(x.d+'T12:00:00').toLocaleDateString('fr-BE')}</td><td data-label="Combustible">${x.t}</td><td data-label="Quantité">${x.q} ${x.t==='Mazout'?'L':'sac(s)'}</td><td data-label="Prix total">${eur(x.v)}</td><td data-label="Prix au litre / sac">${eur(x.v/x.q)}</td><td data-label="Actions"><div class="history-actions"><button class="${x.used?'usedbtn':'usebtn'}" onclick="toggleUsed(${i})">${x.used?'Utilisé ✓':'Utiliser'}</button><button class="del" onclick="del(${i})">Supprimer</button></div></td></tr>`).join(''):'<tr><td colspan="6" style="display:block;text-align:center;padding:18px">Aucune livraison enregistrée.</td></tr>';
  const year=String(selectedYear);
  const oil=data.filter(x=>x.t==='Mazout'&&x.d.startsWith(year)),pellets=data.filter(x=>x.t==='Pellets'&&x.d.startsWith(year));
  spent.textContent=eur([...oil,...pellets].reduce((s,x)=>s+x.v,0));
@@ -72,7 +103,9 @@ function annualData(){
  const rows=[];
  for(let y=first;y<=last;y++){
   const deliveries=data.filter(x=>x.d>=from&&x.d<=to&&Number(x.d.slice(0,4))===y);
-  const usedEntries=data.filter(x=>x.used&&x.usedDate&&x.usedDate>=from&&x.usedDate<=to&&Number(x.usedDate.slice(0,4))===y);
+  // Une livraison marquée « Utilisé » reste rattachée à l'année de sa livraison.
+  // La date du clic (usedDate) est conservée pour l'historique, mais ne déplace jamais la consommation d'une année à l'autre.
+  const usedEntries=data.filter(x=>x.used&&x.d>=from&&x.d<=to&&Number(x.d.slice(0,4))===y);
   const legacyUsed=usage.filter(x=>x.d>=from&&x.d<=to&&Number(x.d.slice(0,4))===y);
   const oilCost=deliveries.filter(x=>x.t==='Mazout').reduce((s,x)=>s+x.v,0);
   const pelletCost=deliveries.filter(x=>x.t==='Pellets').reduce((s,x)=>s+x.v,0);
@@ -111,7 +144,7 @@ function drawAnnual(){
  else budgetText=`Dépenses identiques : ${eur(oilShare)} pour chaque combustible.`;
  const newest=rows[0],previous=rows.length>1?rows[1]:null;
  let trend=previous?` Entre ${previous.y} et ${newest.y}, les dépenses annuelles ont ${newest.total<previous.total?'diminué':newest.total>previous.total?'augmenté':'resté identiques'} de ${eur(Math.abs(newest.total-previous.total))}.`:' Sélectionne au moins deux années pour voir l’évolution annuelle.';
- note.innerHTML=`<strong>${budgetText}</strong><br>Consommation comptabilisée sur la période : ${rows.reduce((s,r)=>s+r.oilUsed,0).toLocaleString('fr-BE')} L de mazout et ${rows.reduce((s,r)=>s+r.pelletUsed,0).toLocaleString('fr-BE')} sacs de pellets.<br>${trend}<br><br><strong>À retenir :</strong> le combustible qui coûte le moins cher en dépenses enregistrées n’est pas automatiquement le plus rentable en chaleur. Les litres et les sacs ne sont pas directement comparables ; il faut connaître les kWh utiles pour conclure sur le rendement.`;
+ note.innerHTML=`<strong>${budgetText}</strong><br>Consommation des livraisons marquées « Utilisé » sur la période : ${rows.reduce((s,r)=>s+r.oilUsed,0).toLocaleString('fr-BE')} L de mazout et ${rows.reduce((s,r)=>s+r.pelletUsed,0).toLocaleString('fr-BE')} sacs de pellets.<br>${trend}<br><br><strong>À retenir :</strong> le combustible qui coûte le moins cher en dépenses enregistrées n’est pas automatiquement le plus rentable en chaleur. Les litres et les sacs ne sont pas directement comparables ; il faut connaître les kWh utiles pour conclure sur le rendement.`;
 }
 function exportAnnual(){
  const rows=annualData(),head=['Année','Dépenses mazout (€)','Dépenses pellets (€)','Mazout consommé (L)','Pellets consommés (sacs)','Total dépensé (€)'];
