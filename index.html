@@ -4,7 +4,7 @@
 
 /* iPhone : historique en fiches lisibles, sans tableau coupé horizontalement */
 .history-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
-.history-heading h2{margin:0 0 8px} .history-heading label{margin:8px 0 4px}
+.history-heading h2{margin:0 0 8px} 
 .history-tools{display:flex;gap:6px;flex-wrap:wrap;max-width:100%}
 .history-tools button{font-size:12px;padding:9px 10px;margin-top:8px}
 .history-actions{display:flex;gap:8px;flex-wrap:wrap}
@@ -38,7 +38,7 @@
 <div class="forms">
 <section class="panel"><h2>🛢️ Livraison de mazout</h2><label>Date</label><input id="od" type="date"><label>Quantité (litres)</label><input id="oq" type="number" min="0" placeholder="Ex. 1000"><label>Prix total (€)</label><input id="op" type="number" min="0" step=".01" placeholder="Ex. 1300"><button onclick="add('Mazout')">Ajouter le mazout</button></section>
 <section class="panel"><h2>🪵 Livraison de pellets</h2><label>Date</label><input id="pd" type="date"><label>Nombre de sacs</label><input id="pq" type="number" min="1" step="1" placeholder="Ex. 66"><label>Prix total (€)</label><input id="pp" type="number" min="0" step=".01" placeholder="Ex. 350"><button onclick="add('Pellets')">Ajouter les pellets</button></section></div>
-<div class="history-heading"><div><h2>Historique détaillé</h2><label for="historyYear">Afficher les livraisons de</label><select id="historyYear" onchange="document.getElementById('dashboardYear').value=this.value;draw()" style="max-width:180px"></select></div><div class="history-tools"><button class="alt" onclick="backup()">Exporter sauvegarde</button><button class="alt" onclick="document.getElementById('importFile').click()">Importer sauvegarde</button><input id="importFile" type="file" accept=".json,application/json" style="display:none" onchange="restoreBackup(event)"><button class="alt" onclick="csv()">Télécharger CSV</button><button class="alt" onclick="print()">Imprimer</button></div></div>
+<div class="history-heading"><div><h2>Historique détaillé <span id="historyYearLabel"></span></h2></div><div class="history-tools"><button class="alt" onclick="backup()">Exporter sauvegarde</button><button class="alt" onclick="document.getElementById('importFile').click()">Importer sauvegarde</button><input id="importFile" type="file" accept=".json,application/json" style="display:none" onchange="restoreBackup(event)"><button class="alt" onclick="csv()">Télécharger CSV</button><button class="alt" onclick="print()">Imprimer</button></div></div>
 <div class="scroll"><table><thead><tr><th>Date</th><th>Combustible</th><th>Quantité</th><th>Prix total</th><th>Prix au litre / sac</th><th>Action</th></tr></thead><tbody id="body"></tbody></table></div>
 <section class="panel" id="synthesisPanel" style="margin-top:18px">
 <h2>📊 Synthèse chauffage – comparaison</h2>
@@ -78,11 +78,8 @@ function updateDashboardYears(){
  sel.innerHTML=sorted.map(y=>`<option value="${y}">${y}</option>`).join('');
  sel.value=sorted.includes(current)?current:sorted[0];
  selectedYear=Number(sel.value);
- const historySel=document.getElementById('historyYear');
- if(historySel){
-  historySel.innerHTML=sorted.map(y=>`<option value="${y}">${y}</option>`).join('');
-  historySel.value=sel.value;
- }
+ const historyLabel=document.getElementById('historyYearLabel');
+ if(historyLabel) historyLabel.textContent=' — '+sel.value;
 }
 function draw(){
  updateDashboardYears();
