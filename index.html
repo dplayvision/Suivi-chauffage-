@@ -120,50 +120,84 @@ function exportAnnual(){
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csvText],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='synthese_mazout_pellets.csv';a.click();URL.revokeObjectURL(url);
 }
 async function downloadSynthesisImage(){
- const rows=annualData(),from=document.getElementById('synthFrom').value,to=document.getElementById('synthTo').value;
+ const rows=annualData();
+ const from=document.getElementById('synthFrom').value,to=document.getElementById('synthTo').value;
+ const W=1080,pad=64,cardGap=28,cardH=430,headerH=250,periodH=190,footerH=250;
+ const H=headerH+periodH+rows.length*(cardH+cardGap)+footerH;
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
- const W=1600,pad=64,rowH=76,headerH=270,footerH=190,H=headerH+rows.length*rowH+footerH;
  canvas.width=W;canvas.height=H;
- ctx.fillStyle='#f4f7fb';ctx.fillRect(0,0,W,H);
- ctx.fillStyle='#17365d';ctx.fillRect(0,0,W,170);
- ctx.fillStyle='#fff';ctx.font='bold 43px Arial';ctx.fillText('SUIVI MAZOUT & PELLETS',pad,75);
- ctx.font='25px Arial';ctx.fillText('Synthèse des dépenses et de la consommation',pad,125);
- ctx.fillStyle='#182235';ctx.font='bold 29px Arial';ctx.fillText(`Période : ${new Date(from+'T12:00:00').toLocaleDateString('fr-BE')} au ${new Date(to+'T12:00:00').toLocaleDateString('fr-BE')}`,pad,220);
- const oil=rows.reduce((s,r)=>s+r.oilCost,0),pel=rows.reduce((s,r)=>s+r.pelletCost,0),tot=oil+pel;
- ctx.font='bold 25px Arial';ctx.fillText(`TOTAL : ${eur(tot)}     MAZOUT : ${eur(oil)}     PELLETS : ${eur(pel)}`,pad,270);
- let y=headerH+10;
- ctx.fillStyle='#e5ebf3';ctx.fillRect(pad,y,W-pad*2,55);
- ctx.fillStyle='#182235';ctx.font='bold 20px Arial';ctx.fillText('ANNÉE',pad+12,y+35);ctx.fillText('DÉPENSES MAZOUT',pad+150,y+35);ctx.fillText('DÉPENSES PELLETS',pad+420,y+35);ctx.fillText('MAZOUT UTILISÉ',pad+700,y+35);ctx.fillText('SACS UTILISÉS',pad+960,y+35);ctx.fillText('TOTAL DÉPENSÉ',pad+1210,y+35);
- y+=55;
- rows.forEach((r,i)=>{
-  ctx.fillStyle=i%2?'#ffffff':'#f9fbfd';ctx.fillRect(pad,y,W-pad*2,rowH);
-  ctx.fillStyle='#182235';ctx.font='bold 22px Arial';ctx.fillText(String(r.y),pad+12,y+45);
-  ctx.font='21px Arial';ctx.fillText(eur(r.oilCost),pad+150,y+45);ctx.fillText(eur(r.pelletCost),pad+420,y+45);ctx.font='20px Arial';ctx.fillText(r.oilUsed.toLocaleString('fr-BE')+' L',pad+700,y+45);ctx.fillText(r.pelletUsed.toLocaleString('fr-BE')+' sacs',pad+960,y+45);ctx.font='bold 21px Arial';ctx.fillText(eur(r.total),pad+1210,y+45);
-  y+=rowH;
+ const roundRect=(x,y,w,h,r,fill,stroke)=>{
+  ctx.beginPath();ctx.roundRect(x,y,w,h,r);
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}
+ };
+ const txt=(t,x,y,size=30,color='#182235',weight='normal')=>{
+  ctx.fillStyle=color;ctx.font=`${weight} ${size}px Arial`;ctx.fillText(String(t),x,y);
+ };
+ const money=n=>eur(n);
+ ctx.fillStyle='#f2f5fa';ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#17365d';ctx.fillRect(0,0,W,headerH);
+ txt('🔥 SUIVI MAZOUT & PELLETS',pad,92,42,'#ffffff','bold');
+ txt('SYNTHÈSE DES DÉPENSES ET CONSOMMATIONS',pad,150,23,'#eaf1fb','normal');
+ txt('Rapport annuel',pad,205,27,'#ffffff','bold');
+
+ let y=headerH+30;
+ roundRect(pad,y,W-2*pad,periodH-20,24,'#ffffff','#dfe6f0');
+ txt('PÉRIODE ANALYSÉE',pad+28,y+52,22,'#64748b','bold');
+ const fromLabel=new Date(from+'T12:00:00').toLocaleDateString('fr-BE');
+ const toLabel=new Date(to+'T12:00:00').toLocaleDateString('fr-BE');
+ txt(`${fromLabel}  →  ${toLabel}`,pad+28,y+105,31,'#182235','bold');
+ const oil=rows.reduce((v,r)=>v+r.oilCost,0),pel=rows.reduce((v,r)=>v+r.pelletCost,0),total=oil+pel;
+ txt(`TOTAL DÉPENSÉ : ${money(total)}`,pad+28,y+155,29,'#17365d','bold');
+ y+=periodH;
+
+ const maxCost=Math.max(1,...rows.flatMap(r=>[r.oilCost,r.pelletCost]));
+ const maxOil=Math.max(1,...rows.map(r=>r.oilUsed));
+ const maxPel=Math.max(1,...rows.map(r=>r.pelletUsed));
+ rows.forEach((r,index)=>{
+  roundRect(pad,y,W-2*pad,cardH,24,'#ffffff','#dfe6f0');
+  roundRect(pad+20,y+18,W-2*pad-40,62,16,'#eaf0f8',null);
+  txt(`ANNÉE ${r.y}`,pad+42,y+60,30,'#17365d','bold');
+  txt('DÉPENSES',pad+30,y+125,21,'#64748b','bold');
+  txt(`Mazout  ${money(r.oilCost)}`,pad+30,y+174,29,'#b85c12','bold');
+  roundRect(pad+30,y+190,W-2*pad-60,18,9,'#edf1f6',null);
+  if(r.oilCost>0)roundRect(pad+30,y+190,(W-2*pad-60)*r.oilCost/maxCost,18,9,'#df7b26',null);
+  txt(`Pellets  ${money(r.pelletCost)}`,pad+30,y+250,29,'#2854c5','bold');
+  roundRect(pad+30,y+266,W-2*pad-60,18,9,'#edf1f6',null);
+  if(r.pelletCost>0)roundRect(pad+30,y+266,(W-2*pad-60)*r.pelletCost/maxCost,18,9,'#315bd5',null);
+  txt('CONSOMMATION RÉELLE',pad+30,y+326,20,'#64748b','bold');
+  txt(`Mazout : ${r.oilUsed.toLocaleString('fr-BE')} L`,pad+30,y+370,25,'#b85c12','bold');
+  txt(`Pellets : ${r.pelletUsed.toLocaleString('fr-BE')} sacs`,pad+520,y+370,25,'#2854c5','bold');
+  txt(`Total annuel : ${money(r.total)}`,pad+30,y+412,26,'#182235','bold');
+  y+=cardH+cardGap;
  });
- y+=30;ctx.fillStyle='#e87500';ctx.fillRect(pad,y,22,22);ctx.fillStyle='#182235';ctx.font='22px Arial';ctx.fillText('Mazout',pad+35,y+19);ctx.fillStyle='#2457d6';ctx.fillRect(pad+170,y,22,22);ctx.fillStyle='#182235';ctx.fillText('Pellets',pad+205,y+19);
- y+=55;ctx.font='bold 24px Arial';ctx.fillText(oil<pel?'Budget le plus faible : MAZOUT':pel<oil?'Budget le plus faible : PELLETS':'Dépenses identiques',pad,y);
- y+=45;ctx.font='18px Arial';ctx.fillStyle='#667085';ctx.fillText('Comparaison budgétaire basée sur les livraisons enregistrées. Les litres et les sacs ne sont pas équivalents en énergie.',pad,y);
+
+ y+=5;
+ roundRect(pad,y,W-2*pad,footerH-30,24,'#e8eef7',null);
+ txt('À RETENIR',pad+28,y+52,22,'#17365d','bold');
+ let conclusion='Les montants indiquent les achats enregistrés sur la période.';
+ if(oil<pel) conclusion='Les dépenses enregistrées en mazout sont inférieures sur cette période.';
+ else if(pel<oil) conclusion='Les dépenses enregistrées en pellets sont inférieures sur cette période.';
+ else conclusion='Les dépenses enregistrées sont identiques pour les deux combustibles.';
+ txt(conclusion,pad+28,y+100,23,'#182235','bold');
+ txt('Attention : litres et sacs ne sont pas directement comparables en énergie.',pad+28,y+150,18,'#64748b','normal');
+ txt('Créé avec Suivi Mazout & Pellets',pad+28,y+190,17,'#64748b','normal');
 
  try{
-  // Build the PNG synchronously so the iPhone share sheet can open directly from the tap.
-  const dataUrl=canvas.toDataURL('image/png');
-  const base64=dataUrl.split(',')[1],binary=atob(base64),bytes=new Uint8Array(binary.length);
-  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
-  const blob=new Blob([bytes],{type:'image/png'});
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+  if(!blob)throw new Error('PNG non généré');
   const file=new File([blob],'synthese_mazout_pellets.png',{type:'image/png'});
   if(navigator.share && (!navigator.canShare || navigator.canShare({files:[file]}))){
-   await navigator.share({files:[file],title:'Ma synthèse Mazout & Pellets',text:'Synthèse de mes dépenses et consommations'});
+   await navigator.share({files:[file],title:'Synthèse Mazout & Pellets',text:'Ma synthèse en format portrait'});
    return;
   }
-  // Fallback for browsers without image sharing: download the PNG file.
   const url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='synthese_mazout_pellets.png';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),10000);
-  alert('Image préparée. Ouvre le fichier téléchargé pour l’enregistrer dans Photos.');
+  alert('La photo a été téléchargée. Ouvre-la puis utilise Partager > Enregistrer l’image.');
  }catch(err){
-  if(err && err.name==='AbortError')return;
-  alert('Le partage de la photo n’a pas fonctionné. Essaie à nouveau depuis Safari sur ton iPhone.');
+  if(err&&err.name==='AbortError')return;
+  alert('Impossible de préparer la photo. Réessaie depuis Safari sur ton iPhone.');
  }
 }
 
