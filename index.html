@@ -2,7 +2,8 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#182235;font:16px Arial,sans-serif}header{background:#17365d;color:white;padding:22px}main{max-width:950px;margin:18px auto;padding:0 12px}.cards,.forms{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.cards{grid-template-columns:repeat(5,1fr)}.panel,.metric{background:white;border:1px solid #e2e7ef;border-radius:13px;padding:16px;margin-bottom:12px}.metric small{display:block;color:#667085}.metric strong{font-size:22px}h2{font-size:18px;margin:0 0 12px}label{display:block;font-weight:bold;font-size:13px;margin:10px 0 5px}input{width:100%;padding:11px;border:1px solid #ccd4e0;border-radius:8px;font-size:16px}button{padding:11px 14px;border:0;border-radius:8px;background:#2457d6;color:white;font-weight:bold;margin-top:12px}button.alt{background:#e8eef8;color:#17365d}button.del{background:#fff0f0;color:#a21b1b}table{width:100%;border-collapse:collapse;min-width:700px;background:white}th,td{text-align:left;padding:11px;border-bottom:1px solid #e5e9f0;font-size:14px}th{background:#edf1f7}.scroll{overflow:auto;border-radius:10px}.barrow{display:grid;grid-template-columns:58px 1fr 110px;gap:9px;align-items:center;font-size:13px;margin:7px 0}.bartrack{height:17px;background:#edf1f7;border-radius:5px;overflow:hidden}.bar{height:100%;border-radius:4px}.bar.oil{background:#e87500}.bar.pellet{background:#2457d6}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#344054;margin:10px 0}.legend span:before{content:'';display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:7px;vertical-align:-2px;background:#e87500}.legend .pelletkey:before{background:#2457d6}.muted{color:#667085;font-size:12px}.yearnav{display:flex;align-items:center;justify-content:center;gap:18px;margin:12px 0 18px}.yearnav strong{font-size:25px;min-width:76px;text-align:center}.usebtn{background:#e5f5e9;color:#176534}.usedbtn{background:#e8eef8;color:#17365d}.period{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.period label{margin-top:0}.period input{background:#fff}.summarycards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.summarycard{border:1px solid #dfe5ee;border-radius:11px;padding:13px;background:#f8fafc}.summarycard small{display:block;color:#667085;font-size:12px}.summarycard strong{display:block;font-size:19px;margin-top:5px}.fuelrow{padding:10px 0;border-bottom:1px solid #e8edf3}.fuelrow:last-child{border-bottom:0}.fuelname{font-weight:bold;font-size:14px;margin-bottom:6px}.fuelname.oil{color:#b85b00}.fuelname.pellet{color:#2457d6}.diff-good{color:#16703a;font-weight:bold}.diff-bad{color:#b42318;font-weight:bold}.synth-actions{display:flex;gap:8px;flex-wrap:wrap}.synth-actions button{flex:1}.synth-note{background:#f4f7fb;border-left:4px solid #2457d6;padding:12px;border-radius:7px;margin-top:14px;font-size:13px;line-height:1.45}@media(max-width:650px){.forms{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.period{grid-template-columns:1fr}.summarycards{grid-template-columns:1fr}.synth-actions button{width:100%}}
 </style></head><body><header><h1>🔥 Suivi Mazout & Pellets</h1><div>Enregistre les livraisons, quantités, dates et prix.</div></header><main>
-<div class="cards"><div class="metric"><small>Total dépensé</small><strong id="spent">0,00 €</strong></div><div class="metric"><small>Dépenses mazout</small><strong id="oilSpent">0,00 €</strong></div><div class="metric"><small>Dépenses pellets</small><strong id="pelletSpent">0,00 €</strong></div><div class="metric"><small>Mazout enregistré</small><strong id="litres">0 L</strong></div><div class="metric"><small>Sacs de pellets</small><strong id="bags">0 sac</strong></div></div>
+<section class="panel" style="margin-bottom:12px"><label for="dashboardYear">Année affichée</label><select id="dashboardYear" onchange="draw()" style="width:100%;padding:12px;border:1px solid #ccd4e0;border-radius:8px;font-size:17px;font-weight:bold;background:#fff"></select></section>
+<div class="cards"><div class="metric"><small>Total dépensé de l’année</small><strong id="spent">0,00 €</strong></div><div class="metric"><small>Dépenses mazout</small><strong id="oilSpent">0,00 €</strong></div><div class="metric"><small>Dépenses pellets</small><strong id="pelletSpent">0,00 €</strong></div><div class="metric"><small>Mazout enregistré</small><strong id="litres">0 L</strong></div><div class="metric"><small>Sacs de pellets</small><strong id="bags">0 sac</strong></div></div>
 <div class="forms">
 <section class="panel"><h2>🛢️ Livraison de mazout</h2><label>Date</label><input id="od" type="date"><label>Quantité (litres)</label><input id="oq" type="number" min="0" placeholder="Ex. 1000"><label>Prix total (€)</label><input id="op" type="number" min="0" step=".01" placeholder="Ex. 1300"><button onclick="add('Mazout')">Ajouter le mazout</button></section>
 <section class="panel"><h2>🪵 Livraison de pellets</h2><label>Date</label><input id="pd" type="date"><label>Nombre de sacs</label><input id="pq" type="number" min="1" step="1" placeholder="Ex. 66"><label>Prix total (€)</label><input id="pp" type="number" min="0" step=".01" placeholder="Ex. 350"><button onclick="add('Pellets')">Ajouter les pellets</button></section></div>
@@ -20,7 +21,7 @@
  <div class="summarycard"><small>Dépenses mazout</small><strong id="periodOil">0,00 €</strong></div>
  <div class="summarycard"><small>Dépenses pellets</small><strong id="periodPellet">0,00 €</strong></div>
 </div>
-<div class="scroll"><table style="min-width:790px"><thead><tr><th>Année</th><th>Dépenses mazout</th><th>Dépenses pellets</th><th>Total annuel</th><th>Mazout consommé</th><th>Pellets consommés</th><th>Écart vs année précédente</th></tr></thead><tbody id="yearRows"></tbody></table></div>
+<div class="scroll"><table style="min-width:720px"><thead><tr><th>Année</th><th>Dépenses mazout</th><th>Dépenses pellets</th><th>Mazout consommé</th><th>Pellets consommés</th><th>Total dépensé</th></tr></thead><tbody id="yearRows"></tbody></table></div>
 <h3 style="margin:22px 0 8px">Dépenses par année – barres séparées</h3>
 <div class="legend"><span>Mazout</span><span class="pelletkey">Pellets</span></div><div id="yearChart"></div>
 <h3 style="margin:22px 0 8px">Consommation réelle par année</h3>
@@ -32,13 +33,32 @@
 
 <p class="muted">Les entrées sont enregistrées automatiquement sur cet appareil. Exporte une sauvegarde JSON pour conserver toutes tes données, puis importe-la pour les restaurer. L’importation remplace les données actuellement affichées.</p></main>
 <script>
-const K='suivi-mazout-pellets-v1',UK='suivi-mazout-pellets-usage-v1';let data=JSON.parse(localStorage.getItem(K)||'[]');let usage=JSON.parse(localStorage.getItem(UK)||'[]');const today=new Date().toISOString().slice(0,10);let selectedYear=Number(today.slice(0,4));od.value=today;pd.value=today;const earliestDate=[...data.map(x=>x.d),...data.filter(x=>x.used&&x.usedDate).map(x=>x.usedDate),...usage.map(x=>x.d)].sort()[0]||today.slice(0,4)+'-01-01';document.getElementById('synthFrom').value=earliestDate;document.getElementById('synthTo').value=today;
+const K='suivi-mazout-pellets-v1',UK='suivi-mazout-pellets-usage-v1';let data=JSON.parse(localStorage.getItem(K)||'[]');let usage=JSON.parse(localStorage.getItem(UK)||'[]');const today=new Date().toISOString().slice(0,10);let selectedYear=Number(today.slice(0,4));od.value=today;pd.value=today;document.getElementById('synthFrom').value=selectedYear+'-01-01';document.getElementById('synthTo').value=selectedYear+'-12-31';
 const eur=n=>Number(n).toLocaleString('fr-BE',{style:'currency',currency:'EUR'});
 function persist(){localStorage.setItem(K,JSON.stringify(data));draw()}
 function add(t){let a=t==='Mazout'?'o':'p',d=document.getElementById(a+'d').value,q=+document.getElementById(a+'q').value,v=+document.getElementById(a+'p').value;if(!d||q<=0||v<=0){alert('Complète la date, la quantité et le prix.');return}data.push({d,t,q,v,used:false,usedDate:null});data.sort((x,y)=>x.d.localeCompare(y.d));document.getElementById(a+'q').value='';document.getElementById(a+'p').value='';persist()}
 function del(i){if(confirm('Supprimer cette livraison ?')){data.splice(i,1);persist()}}
 function toggleUsed(i){const x=data[i];if(!x)return;if(x.used){if(!confirm('Annuler le statut « Utilisé » ?'))return;x.used=false;x.usedDate=null;}else{x.used=true;x.usedDate=today;}persist()}
-function draw(){body.innerHTML=data.length?data.map((x,i)=>`<tr><td>${new Date(x.d+'T12:00:00').toLocaleDateString('fr-BE')}</td><td>${x.t}</td><td>${x.q} ${x.t==='Mazout'?'L':'sac(s)'}</td><td>${eur(x.v)}</td><td>${eur(x.v/x.q)}</td><td><button class="${x.used?'usedbtn':'usebtn'}" onclick="toggleUsed(${i})">${x.used?'Utilisé ✓':'Utiliser'}</button><button class="del" onclick="del(${i})">Supprimer</button></td></tr>`).join(''):'<tr><td colspan="6">Aucune livraison enregistrée.</td></tr>';const oil=data.filter(x=>x.t==='Mazout'),pellets=data.filter(x=>x.t==='Pellets');spent.textContent=eur(data.reduce((s,x)=>s+x.v,0));oilSpent.textContent=eur(oil.reduce((s,x)=>s+x.v,0));pelletSpent.textContent=eur(pellets.reduce((s,x)=>s+x.v,0));litres.textContent=oil.reduce((s,x)=>s+x.q,0).toLocaleString('fr-BE')+' L';bags.textContent=pellets.reduce((s,x)=>s+x.q,0).toLocaleString('fr-BE')+' sacs'}
+function updateDashboardYears(){
+ const years=new Set([String(new Date().getFullYear()),...data.map(x=>x.d.slice(0,4)),...data.filter(x=>x.used&&x.usedDate).map(x=>x.usedDate.slice(0,4)),...usage.map(x=>x.d.slice(0,4))]);
+ const sorted=[...years].filter(Boolean).sort((a,b)=>Number(b)-Number(a));
+ const sel=document.getElementById('dashboardYear');
+ const current=sel.value||String(selectedYear);
+ sel.innerHTML=sorted.map(y=>`<option value="${y}">${y}</option>`).join('');
+ sel.value=sorted.includes(current)?current:sorted[0];
+ selectedYear=Number(sel.value);
+}
+function draw(){
+ updateDashboardYears();
+ body.innerHTML=data.length?data.map((x,i)=>`<tr><td>${new Date(x.d+'T12:00:00').toLocaleDateString('fr-BE')}</td><td>${x.t}</td><td>${x.q} ${x.t==='Mazout'?'L':'sac(s)'}</td><td>${eur(x.v)}</td><td>${eur(x.v/x.q)}</td><td><button class="${x.used?'usedbtn':'usebtn'}" onclick="toggleUsed(${i})">${x.used?'Utilisé ✓':'Utiliser'}</button><button class="del" onclick="del(${i})">Supprimer</button></td></tr>`).join(''):'<tr><td colspan="6">Aucune livraison enregistrée.</td></tr>';
+ const year=String(selectedYear);
+ const oil=data.filter(x=>x.t==='Mazout'&&x.d.startsWith(year)),pellets=data.filter(x=>x.t==='Pellets'&&x.d.startsWith(year));
+ spent.textContent=eur([...oil,...pellets].reduce((s,x)=>s+x.v,0));
+ oilSpent.textContent=eur(oil.reduce((s,x)=>s+x.v,0));
+ pelletSpent.textContent=eur(pellets.reduce((s,x)=>s+x.v,0));
+ litres.textContent=oil.reduce((s,x)=>s+x.q,0).toLocaleString('fr-BE')+' L';
+ bags.textContent=pellets.reduce((s,x)=>s+x.q,0).toLocaleString('fr-BE')+' sacs';
+}
 
 function getPeriod(){
  let from=document.getElementById('synthFrom').value||'1900-01-01';
@@ -60,7 +80,7 @@ function annualData(){
   const pelletUsed=legacyUsed.filter(x=>x.t==='Pellets').reduce((s,x)=>s+x.q,0)+usedEntries.filter(x=>x.t==='Pellets').reduce((s,x)=>s+x.q,0);
   rows.push({y,oilCost,pelletCost,total:oilCost+pelletCost,oilUsed,pelletUsed});
  }
- return rows;
+ return rows.sort((a,b)=>b.y-a.y);
 }
 function drawBars(target,rows,key1,key2,unit){
  const el=document.getElementById(target),max=Math.max(1,...rows.map(r=>Math.max(r[key1],r[key2])));
@@ -76,12 +96,9 @@ function drawAnnual(){
  document.getElementById('periodOil').textContent=eur(oilTotal);
  document.getElementById('periodPellet').textContent=eur(pelletTotal);
  document.getElementById('periodTotal').textContent=eur(oilTotal+pelletTotal);
- body.innerHTML=rows.map((r,i)=>{
-  const prev=i?rows[i-1]:null,delta=prev?r.total-prev.total:null;
-  const diff=delta===null?'—':(delta>0?'+':'')+eur(delta);
-  const cls=delta===null?'':delta<0?'diff-good':delta>0?'diff-bad':'';
-  return `<tr><td><strong>${r.y}</strong></td><td>${eur(r.oilCost)}</td><td>${eur(r.pelletCost)}</td><td><strong>${eur(r.total)}</strong></td><td>${r.oilUsed.toLocaleString('fr-BE')} L</td><td>${r.pelletUsed.toLocaleString('fr-BE')} sacs</td><td class="${cls}">${diff}</td></tr>`;
- }).join('')||'<tr><td colspan="7">Aucune donnée pour cette période.</td></tr>';
+ body.innerHTML=rows.map(r=>{
+  return `<tr><td><strong>${r.y}</strong></td><td>${eur(r.oilCost)}</td><td>${eur(r.pelletCost)}</td><td>${r.oilUsed.toLocaleString('fr-BE')} L</td><td>${r.pelletUsed.toLocaleString('fr-BE')} sacs</td><td><strong>${eur(r.total)}</strong></td></tr>`;
+ }).join('')||'<tr><td colspan="6">Aucune donnée pour cette période.</td></tr>';
  drawBars('yearChart',rows,'oilCost','pelletCost','€');
  drawBars('usageChart',rows,'oilUsed','pelletUsed','unités');
  const note=document.getElementById('comparisonNote');
@@ -92,13 +109,13 @@ function drawAnnual(){
  else if(oilShare<pelletShare)budgetText=`Budget le plus faible sur la période : MAZOUT (${eur(oilShare)}), soit ${eur(pelletShare-oilShare)} de moins que les pellets (${eur(pelletShare)}).`;
  else if(pelletShare<oilShare)budgetText=`Budget le plus faible sur la période : PELLETS (${eur(pelletShare)}), soit ${eur(oilShare-pelletShare)} de moins que le mazout (${eur(oilShare)}).`;
  else budgetText=`Dépenses identiques : ${eur(oilShare)} pour chaque combustible.`;
- const last=rows[rows.length-1],prev=rows.length>1?rows[rows.length-2]:null;
- let trend=prev?` Entre ${prev.y} et ${last.y}, les dépenses annuelles ont ${last.total<prev.total?'diminué':last.total>prev.total?'augmenté':'resté identiques'} de ${eur(Math.abs(last.total-prev.total))}.`:' Sélectionne au moins deux années pour voir l’évolution annuelle.';
+ const newest=rows[0],previous=rows.length>1?rows[1]:null;
+ let trend=previous?` Entre ${previous.y} et ${newest.y}, les dépenses annuelles ont ${newest.total<previous.total?'diminué':newest.total>previous.total?'augmenté':'resté identiques'} de ${eur(Math.abs(newest.total-previous.total))}.`:' Sélectionne au moins deux années pour voir l’évolution annuelle.';
  note.innerHTML=`<strong>${budgetText}</strong><br>Consommation comptabilisée sur la période : ${rows.reduce((s,r)=>s+r.oilUsed,0).toLocaleString('fr-BE')} L de mazout et ${rows.reduce((s,r)=>s+r.pelletUsed,0).toLocaleString('fr-BE')} sacs de pellets.<br>${trend}<br><br><strong>À retenir :</strong> le combustible qui coûte le moins cher en dépenses enregistrées n’est pas automatiquement le plus rentable en chaleur. Les litres et les sacs ne sont pas directement comparables ; il faut connaître les kWh utiles pour conclure sur le rendement.`;
 }
 function exportAnnual(){
- const rows=annualData(),head=['Année','Dépenses mazout (€)','Dépenses pellets (€)','Total (€)','Mazout consommé (L)','Pellets consommés (sacs)','Écart vs année précédente (€)'];
- const all=[head,...rows.map((r,i)=>[r.y,r.oilCost.toFixed(2),r.pelletCost.toFixed(2),r.total.toFixed(2),r.oilUsed,r.pelletUsed,i? (r.total-rows[i-1].total).toFixed(2):''])];
+ const rows=annualData(),head=['Année','Dépenses mazout (€)','Dépenses pellets (€)','Mazout consommé (L)','Pellets consommés (sacs)','Total dépensé (€)'];
+ const all=[head,...rows.map(r=>[r.y,r.oilCost.toFixed(2),r.pelletCost.toFixed(2),r.oilUsed,r.pelletUsed,r.total.toFixed(2)])];
  const csvText='\ufeff'+all.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n');
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csvText],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='synthese_mazout_pellets.csv';a.click();URL.revokeObjectURL(url);
 }
@@ -116,12 +133,12 @@ function downloadSynthesisImage(){
  ctx.font='bold 25px Arial';ctx.fillText(`TOTAL : ${eur(tot)}     MAZOUT : ${eur(oil)}     PELLETS : ${eur(pel)}`,pad,270);
  let y=headerH+10;
  ctx.fillStyle='#e5ebf3';ctx.fillRect(pad,y,W-pad*2,55);
- ctx.fillStyle='#182235';ctx.font='bold 20px Arial';ctx.fillText('ANNÉE',pad+12,y+35);ctx.fillText('DÉPENSES MAZOUT',pad+160,y+35);ctx.fillText('DÉPENSES PELLETS',pad+430,y+35);ctx.fillText('TOTAL ANNUEL',pad+710,y+35);ctx.fillText('MAZOUT UTILISÉ',pad+970,y+35);ctx.fillText('SACS UTILISÉS',pad+1220,y+35);
+ ctx.fillStyle='#182235';ctx.font='bold 20px Arial';ctx.fillText('ANNÉE',pad+12,y+35);ctx.fillText('DÉPENSES MAZOUT',pad+150,y+35);ctx.fillText('DÉPENSES PELLETS',pad+420,y+35);ctx.fillText('MAZOUT UTILISÉ',pad+700,y+35);ctx.fillText('SACS UTILISÉS',pad+960,y+35);ctx.fillText('TOTAL DÉPENSÉ',pad+1210,y+35);
  y+=55;
  rows.forEach((r,i)=>{
   ctx.fillStyle=i%2?'#ffffff':'#f9fbfd';ctx.fillRect(pad,y,W-pad*2,rowH);
   ctx.fillStyle='#182235';ctx.font='bold 22px Arial';ctx.fillText(String(r.y),pad+12,y+45);
-  ctx.font='21px Arial';ctx.fillText(eur(r.oilCost),pad+160,y+45);ctx.fillText(eur(r.pelletCost),pad+430,y+45);ctx.font='bold 21px Arial';ctx.fillText(eur(r.total),pad+710,y+45);ctx.font='20px Arial';ctx.fillText(r.oilUsed.toLocaleString('fr-BE')+' L',pad+970,y+45);ctx.fillText(r.pelletUsed.toLocaleString('fr-BE')+' sacs',pad+1220,y+45);
+  ctx.font='21px Arial';ctx.fillText(eur(r.oilCost),pad+150,y+45);ctx.fillText(eur(r.pelletCost),pad+420,y+45);ctx.font='20px Arial';ctx.fillText(r.oilUsed.toLocaleString('fr-BE')+' L',pad+700,y+45);ctx.fillText(r.pelletUsed.toLocaleString('fr-BE')+' sacs',pad+960,y+45);ctx.font='bold 21px Arial';ctx.fillText(eur(r.total),pad+1210,y+45);
   y+=rowH;
  });
  y+=30;ctx.fillStyle='#e87500';ctx.fillRect(pad,y,22,22);ctx.fillStyle='#182235';ctx.font='22px Arial';ctx.fillText('Mazout',pad+35,y+19);ctx.fillStyle='#2457d6';ctx.fillRect(pad+170,y,22,22);ctx.fillStyle='#182235';ctx.fillText('Pellets',pad+205,y+19);
