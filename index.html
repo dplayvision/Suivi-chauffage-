@@ -1,21 +1,45 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Suivi Mazout & Pellets</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#182235;font:16px Arial,sans-serif}header{background:#17365d;color:white;padding:22px}main{max-width:950px;margin:18px auto;padding:0 12px}.cards,.forms{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.cards{grid-template-columns:repeat(3,1fr)}.panel,.metric{background:white;border:1px solid #e2e7ef;border-radius:13px;padding:16px;margin-bottom:12px}.metric small{display:block;color:#667085}.metric strong{font-size:22px}h2{font-size:18px;margin:0 0 12px}label{display:block;font-weight:bold;font-size:13px;margin:10px 0 5px}input{width:100%;padding:11px;border:1px solid #ccd4e0;border-radius:8px;font-size:16px}button{padding:11px 14px;border:0;border-radius:8px;background:#2457d6;color:white;font-weight:bold;margin-top:12px}button.alt{background:#e8eef8;color:#17365d}button.del{background:#fff0f0;color:#a21b1b}table{width:100%;border-collapse:collapse;min-width:700px;background:white}th,td{text-align:left;padding:11px;border-bottom:1px solid #e5e9f0;font-size:14px}th{background:#edf1f7}.scroll{overflow:auto;border-radius:10px}.muted{color:#667085;font-size:12px}@media(max-width:650px){.forms{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
+*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#182235;font:16px Arial,sans-serif}header{background:#17365d;color:white;padding:22px}main{max-width:950px;margin:18px auto;padding:0 12px}.cards,.forms{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.cards{grid-template-columns:repeat(5,1fr)}.panel,.metric{background:white;border:1px solid #e2e7ef;border-radius:13px;padding:16px;margin-bottom:12px}.metric small{display:block;color:#667085}.metric strong{font-size:22px}h2{font-size:18px;margin:0 0 12px}label{display:block;font-weight:bold;font-size:13px;margin:10px 0 5px}input{width:100%;padding:11px;border:1px solid #ccd4e0;border-radius:8px;font-size:16px}button{padding:11px 14px;border:0;border-radius:8px;background:#2457d6;color:white;font-weight:bold;margin-top:12px}button.alt{background:#e8eef8;color:#17365d}button.del{background:#fff0f0;color:#a21b1b}table{width:100%;border-collapse:collapse;min-width:700px;background:white}th,td{text-align:left;padding:11px;border-bottom:1px solid #e5e9f0;font-size:14px}th{background:#edf1f7}.scroll{overflow:auto;border-radius:10px}.muted{color:#667085;font-size:12px}@media(max-width:650px){.forms{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
 </style></head><body><header><h1>🔥 Suivi Mazout & Pellets</h1><div>Enregistre les livraisons, quantités, dates et prix.</div></header><main>
-<div class="cards"><div class="metric"><small>Total dépensé</small><strong id="spent">0,00 €</strong></div><div class="metric"><small>Mazout enregistré</small><strong id="litres">0 L</strong></div><div class="metric"><small>Sacs de pellets enregistrés</small><strong id="bags">0 sac</strong></div></div>
+<div class="cards"><div class="metric"><small>Total dépensé</small><strong id="spent">0,00 €</strong></div><div class="metric"><small>Dépenses mazout</small><strong id="oilSpent">0,00 €</strong></div><div class="metric"><small>Dépenses pellets</small><strong id="pelletSpent">0,00 €</strong></div><div class="metric"><small>Mazout enregistré</small><strong id="litres">0 L</strong></div><div class="metric"><small>Sacs de pellets</small><strong id="bags">0 sac</strong></div></div>
 <div class="forms">
 <section class="panel"><h2>🛢️ Livraison de mazout</h2><label>Date</label><input id="od" type="date"><label>Quantité (litres)</label><input id="oq" type="number" min="0" placeholder="Ex. 1000"><label>Prix total (€)</label><input id="op" type="number" min="0" step=".01" placeholder="Ex. 1300"><button onclick="add('Mazout')">Ajouter le mazout</button></section>
 <section class="panel"><h2>🪵 Livraison de pellets</h2><label>Date</label><input id="pd" type="date"><label>Nombre de sacs</label><input id="pq" type="number" min="1" step="1" placeholder="Ex. 66"><label>Prix total (€)</label><input id="pp" type="number" min="0" step=".01" placeholder="Ex. 350"><button onclick="add('Pellets')">Ajouter les pellets</button></section></div>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2>Historique détaillé</h2><div><button class="alt" onclick="csv()">Télécharger le tableau CSV</button><button class="alt" onclick="print()">Imprimer</button></div></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2>Historique détaillé</h2><div><button class="alt" onclick="backup()">Exporter sauvegarde</button><button class="alt" onclick="document.getElementById('importFile').click()">Importer sauvegarde</button><input id="importFile" type="file" accept=".json,application/json" style="display:none" onchange="restoreBackup(event)"><button class="alt" onclick="csv()">Télécharger CSV</button><button class="alt" onclick="print()">Imprimer</button></div></div>
 <div class="scroll"><table><thead><tr><th>Date</th><th>Combustible</th><th>Quantité</th><th>Prix total</th><th>Prix au litre / sac</th><th>Action</th></tr></thead><tbody id="body"></tbody></table></div>
-<p class="muted">Les entrées sont conservées dans le navigateur de cet appareil. Télécharge régulièrement le CSV pour garder une copie.</p></main>
+<p class="muted">Les entrées sont enregistrées automatiquement sur cet appareil. Exporte une sauvegarde JSON pour conserver toutes tes données, puis importe-la pour les restaurer. L’importation remplace les données actuellement affichées.</p></main>
 <script>
 const K='suivi-mazout-pellets-v1';let data=JSON.parse(localStorage.getItem(K)||'[]');const today=new Date().toISOString().slice(0,10);od.value=today;pd.value=today;
 const eur=n=>Number(n).toLocaleString('fr-BE',{style:'currency',currency:'EUR'});
 function persist(){localStorage.setItem(K,JSON.stringify(data));draw()}
 function add(t){let a=t==='Mazout'?'o':'p',d=document.getElementById(a+'d').value,q=+document.getElementById(a+'q').value,v=+document.getElementById(a+'p').value;if(!d||q<=0||v<=0){alert('Complète la date, la quantité et le prix.');return}data.push({d,t,q,v});data.sort((x,y)=>x.d.localeCompare(y.d));document.getElementById(a+'q').value='';document.getElementById(a+'p').value='';persist()}
 function del(i){if(confirm('Supprimer cette livraison ?')){data.splice(i,1);persist()}}
-function draw(){body.innerHTML=data.length?data.map((x,i)=>`<tr><td>${new Date(x.d+'T12:00:00').toLocaleDateString('fr-BE')}</td><td>${x.t}</td><td>${x.q} ${x.t==='Mazout'?'L':'sac(s)'}</td><td>${eur(x.v)}</td><td>${eur(x.v/x.q)}</td><td><button class="del" onclick="del(${i})">Supprimer</button></td></tr>`).join(''):'<tr><td colspan="6">Aucune livraison enregistrée.</td></tr>';spent.textContent=eur(data.reduce((s,x)=>s+x.v,0));litres.textContent=data.filter(x=>x.t==='Mazout').reduce((s,x)=>s+x.q,0).toLocaleString('fr-BE')+' L';bags.textContent=data.filter(x=>x.t==='Pellets').reduce((s,x)=>s+x.q,0).toLocaleString('fr-BE')+' sacs'}
+function draw(){body.innerHTML=data.length?data.map((x,i)=>`<tr><td>${new Date(x.d+'T12:00:00').toLocaleDateString('fr-BE')}</td><td>${x.t}</td><td>${x.q} ${x.t==='Mazout'?'L':'sac(s)'}</td><td>${eur(x.v)}</td><td>${eur(x.v/x.q)}</td><td><button class="del" onclick="del(${i})">Supprimer</button></td></tr>`).join(''):'<tr><td colspan="6">Aucune livraison enregistrée.</td></tr>';const oil=data.filter(x=>x.t==='Mazout'),pellets=data.filter(x=>x.t==='Pellets');spent.textContent=eur(data.reduce((s,x)=>s+x.v,0));oilSpent.textContent=eur(oil.reduce((s,x)=>s+x.v,0));pelletSpent.textContent=eur(pellets.reduce((s,x)=>s+x.v,0));litres.textContent=oil.reduce((s,x)=>s+x.q,0).toLocaleString('fr-BE')+' L';bags.textContent=pellets.reduce((s,x)=>s+x.q,0).toLocaleString('fr-BE')+' sacs'}
 function csv(){let rows=[['Date','Combustible','Quantité','Unité','Prix total (€)','Prix unitaire (€)'],...data.map(x=>[x.d,x.t,x.q,x.t==='Mazout'?'L':'sac(s)',x.v,(x.v/x.q).toFixed(4)])];let s='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download='historique_mazout_pellets.csv';a.click();URL.revokeObjectURL(a.href)}
+
+function backup(){
+ const payload={app:'Suivi Mazout & Pellets',version:1,exportedAt:new Date().toISOString(),entries:data};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='sauvegarde_mazout_pellets.json';a.click();URL.revokeObjectURL(url);
+}
+function restoreBackup(event){
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const parsed=JSON.parse(reader.result),items=Array.isArray(parsed)?parsed:parsed.entries;
+   if(!Array.isArray(items))throw new Error('Format invalide');
+   const valid=items.every(x=>x&&typeof x.d==='string'&&['Mazout','Pellets'].includes(x.t)&&Number.isFinite(Number(x.q))&&Number(x.q)>0&&Number.isFinite(Number(x.v))&&Number(x.v)>0);
+   if(!valid)throw new Error('Données invalides');
+   if(!confirm('Importer '+items.length+' livraison(s) ? Les données actuelles seront remplacées.'))return;
+   data=items.map(x=>({d:x.d,t:x.t,q:Number(x.q),v:Number(x.v)})).sort((a,b)=>a.d.localeCompare(b.d));
+   persist();alert('Sauvegarde importée avec succès.');
+  }catch(e){alert('Impossible d’importer ce fichier. Vérifie qu’il s’agit d’une sauvegarde JSON de l’application.');}
+  finally{event.target.value='';}
+ };
+ reader.readAsText(file);
+}
 draw();
 </script></body></html>
