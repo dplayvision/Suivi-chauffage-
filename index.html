@@ -27,7 +27,7 @@
 <h3 style="margin:22px 0 8px">Consommation réelle par année</h3>
 <div class="legend"><span>Mazout (litres)</span><span class="pelletkey">Pellets (sacs)</span></div><div id="usageChart"></div>
 <div id="comparisonNote" class="synth-note"></div>
-<div class="synth-actions"><button class="alt" onclick="exportAnnual()">Télécharger le tableau CSV</button><button onclick="downloadSynthesisImage()">📷 Télécharger la synthèse en image</button></div>
+<div class="synth-actions"><button class="alt" onclick="exportAnnual()">Télécharger le tableau CSV</button><button onclick="downloadSynthesisImage()">📷 Enregistrer la synthèse dans Photos</button></div>
 <p class="muted">Sur iPhone, si l’image s’ouvre au lieu de se télécharger, fais un appui long dessus puis choisis « Enregistrer dans Photos ». La comparaison des dépenses indique le budget réellement enregistré ; pour déclarer un chauffage énergétiquement plus rentable, il faudrait aussi comparer la chaleur produite (kWh).</p>
 </section>
 
@@ -119,7 +119,7 @@ function exportAnnual(){
  const csvText='\ufeff'+all.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n');
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csvText],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='synthese_mazout_pellets.csv';a.click();URL.revokeObjectURL(url);
 }
-function downloadSynthesisImage(){
+async function downloadSynthesisImage(){
  const rows=annualData(),from=document.getElementById('synthFrom').value,to=document.getElementById('synthTo').value;
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
  const W=1600,pad=64,rowH=76,headerH=270,footerH=190,H=headerH+rows.length*rowH+footerH;
@@ -144,7 +144,27 @@ function downloadSynthesisImage(){
  y+=30;ctx.fillStyle='#e87500';ctx.fillRect(pad,y,22,22);ctx.fillStyle='#182235';ctx.font='22px Arial';ctx.fillText('Mazout',pad+35,y+19);ctx.fillStyle='#2457d6';ctx.fillRect(pad+170,y,22,22);ctx.fillStyle='#182235';ctx.fillText('Pellets',pad+205,y+19);
  y+=55;ctx.font='bold 24px Arial';ctx.fillText(oil<pel?'Budget le plus faible : MAZOUT':pel<oil?'Budget le plus faible : PELLETS':'Dépenses identiques',pad,y);
  y+=45;ctx.font='18px Arial';ctx.fillStyle='#667085';ctx.fillText('Comparaison budgétaire basée sur les livraisons enregistrées. Les litres et les sacs ne sont pas équivalents en énergie.',pad,y);
- canvas.toBlob(blob=>{if(!blob){alert('Impossible de créer l’image.');return;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='synthese_mazout_pellets.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);},'image/png');
+
+ try{
+  // Build the PNG synchronously so the iPhone share sheet can open directly from the tap.
+  const dataUrl=canvas.toDataURL('image/png');
+  const base64=dataUrl.split(',')[1],binary=atob(base64),bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+  const blob=new Blob([bytes],{type:'image/png'});
+  const file=new File([blob],'synthese_mazout_pellets.png',{type:'image/png'});
+  if(navigator.share && (!navigator.canShare || navigator.canShare({files:[file]}))){
+   await navigator.share({files:[file],title:'Ma synthèse Mazout & Pellets',text:'Synthèse de mes dépenses et consommations'});
+   return;
+  }
+  // Fallback for browsers without image sharing: download the PNG file.
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='synthese_mazout_pellets.png';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+  alert('Image préparée. Ouvre le fichier téléchargé pour l’enregistrer dans Photos.');
+ }catch(err){
+  if(err && err.name==='AbortError')return;
+  alert('Le partage de la photo n’a pas fonctionné. Essaie à nouveau depuis Safari sur ton iPhone.');
+ }
 }
 
 function csv(){let rows=[['Date','Combustible','Quantité','Unité','Prix total (€)','Prix unitaire (€)','Utilisé','Date utilisation'],...data.map(x=>[x.d,x.t,x.q,x.t==='Mazout'?'L':'sac(s)',x.v,(x.v/x.q).toFixed(4),x.used?'Oui':'Non',x.usedDate||''])];let s='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download='historique_mazout_pellets.csv';a.click();URL.revokeObjectURL(a.href)}
