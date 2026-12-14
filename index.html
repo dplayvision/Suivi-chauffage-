@@ -62,12 +62,24 @@
 <p class="muted">Sur iPhone, si l’image s’ouvre au lieu de se télécharger, fais un appui long dessus puis choisis « Enregistrer dans Photos ». La comparaison des dépenses indique le budget réellement enregistré ; pour déclarer un chauffage énergétiquement plus rentable, il faudrait aussi comparer la chaleur produite (kWh).</p>
 </section>
 
+<section class="panel" id="pelletConsumptionPanel" style="margin-top:18px">
+ <h2>🪵 Synthèse consommation réelle des pellets</h2>
+ <p class="muted">À chaque nouvelle livraison, la livraison précédente est considérée comme consommée. L’application calcule automatiquement le nombre de jours écoulés et la moyenne de sacs consommés par jour.</p>
+ <div class="summarycards">
+  <div class="summarycard"><small>Moyenne globale</small><strong id="pelletDailyAverage">—</strong></div>
+  <div class="summarycard"><small>Dernière période</small><strong id="pelletLastPeriod">—</strong></div>
+  <div class="summarycard"><small>Sacs consommés calculés</small><strong id="pelletConsumedTotal">0 sac</strong></div>
+ </div>
+ <div id="pelletConsumptionRows"></div>
+ <p class="muted">Important : la dernière livraison reste en cours de consommation. Elle sera calculée automatiquement lorsque tu encoderas la livraison suivante. Les anciennes livraisons restent dans ton historique.</p>
+</section>
+
 <p class="muted">Les entrées sont enregistrées automatiquement sur cet appareil. Exporte une sauvegarde JSON pour conserver toutes tes données, puis importe-la pour les restaurer. L’importation remplace les données actuellement affichées.</p></main>
 <script>
 const K='suivi-mazout-pellets-v1',UK='suivi-mazout-pellets-usage-v1';let data=JSON.parse(localStorage.getItem(K)||'[]');let usage=JSON.parse(localStorage.getItem(UK)||'[]');const today=new Date().toISOString().slice(0,10);let selectedYear=Number(today.slice(0,4));od.value=today;pd.value=today;document.getElementById('synthFrom').value=selectedYear+'-01-01';document.getElementById('synthTo').value=selectedYear+'-12-31';
 const eur=n=>Number(n).toLocaleString('fr-BE',{style:'currency',currency:'EUR'});
 function persist(){localStorage.setItem(K,JSON.stringify(data));draw()}
-function add(t){let a=t==='Mazout'?'o':'p',d=document.getElementById(a+'d').value,q=+document.getElementById(a+'q').value,v=+document.getElementById(a+'p').value;if(!d||q<=0||v<=0){alert('Complète la date, la quantité et le prix.');return}data.push({d,t,q,v,used:false,usedDate:null});data.sort((x,y)=>x.d.localeCompare(y.d));document.getElementById(a+'q').value='';document.getElementById(a+'p').value='';persist()}
+function add(t){let a=t==='Mazout'?'o':'p',d=document.getElementById(a+'d').value,q=+document.getElementById(a+'q').value,v=+document.getElementById(a+'p').value;if(!d||q<=0||v<=0){alert('Complète la date, la quantité et le prix.');return}if(t==='Pellets'){const previous=data.filter(x=>x.t==='Pellets'&&x.d<d).sort((x,y)=>y.d.localeCompare(x.d))[0];if(previous){previous.used=true;previous.usedDate=d;}}data.push({d,t,q,v,used:false,usedDate:null});data.sort((x,y)=>x.d.localeCompare(y.d));document.getElementById(a+'q').value='';document.getElementById(a+'p').value='';persist()}
 function del(i){if(confirm('Supprimer cette livraison ?')){data.splice(i,1);persist()}}
 function toggleUsed(i){const x=data[i];if(!x)return;if(x.used){if(!confirm('Annuler le statut « Utilisé » ?'))return;x.used=false;x.usedDate=null;}else{x.used=true;x.usedDate=today;}persist()}
 function updateDashboardYears(){
@@ -237,6 +249,24 @@ async function downloadSynthesisImage(){
  }
 }
 
+function drawPelletConsumption(){
+ const entries=data.filter(x=>x.t==='Pellets').slice().sort((a,b)=>a.d.localeCompare(b.d));
+ const periods=[];
+ for(let i=0;i<entries.length-1;i++){
+  const previous=entries[i],next=entries[i+1];
+  const start=new Date(previous.d+'T12:00:00'),end=new Date(next.d+'T12:00:00');
+  const days=Math.round((end-start)/86400000);
+  if(days>0)periods.push({from:previous.d,to:next.d,bags:Number(previous.q),days,perDay:Number(previous.q)/days,price:Number(previous.v)});
+ }
+ const totalBags=periods.reduce((sum,p)=>sum+p.bags,0),totalDays=periods.reduce((sum,p)=>sum+p.days,0);
+ document.getElementById('pelletDailyAverage').textContent=totalDays?(totalBags/totalDays).toLocaleString('fr-BE',{maximumFractionDigits:2})+' sac/jour':'—';
+ document.getElementById('pelletLastPeriod').textContent=periods.length?periods[periods.length-1].days+' jours':'—';
+ document.getElementById('pelletConsumedTotal').textContent=totalBags.toLocaleString('fr-BE',{maximumFractionDigits:1})+' sacs';
+ const target=document.getElementById('pelletConsumptionRows');
+ if(!periods.length){target.innerHTML='<p class="muted">Encode une deuxième livraison de pellets pour commencer le calcul automatique.</p>';return;}
+ target.innerHTML='<div class="scroll"><table><thead><tr><th>Livraison consommée</th><th>Livraison suivante</th><th>Sacs consommés</th><th>Jours</th><th>Moyenne par jour</th></tr></thead><tbody>'+periods.slice().reverse().map(p=>`<tr><td data-label="Livraison consommée">${new Date(p.from+'T12:00:00').toLocaleDateString('fr-BE')}</td><td data-label="Livraison suivante">${new Date(p.to+'T12:00:00').toLocaleDateString('fr-BE')}</td><td data-label="Sacs consommés">${p.bags} sacs</td><td data-label="Jours">${p.days}</td><td data-label="Moyenne par jour"><strong>${p.perDay.toLocaleString('fr-BE',{maximumFractionDigits:2})} sac/jour</strong></td></tr>`).join('')+'</tbody></table></div>';
+}
+
 function csv(){let rows=[['Date','Combustible','Quantité','Unité','Prix total (€)','Prix unitaire (€)','Utilisé','Date utilisation'],...data.map(x=>[x.d,x.t,x.q,x.t==='Mazout'?'L':'sac(s)',x.v,(x.v/x.q).toFixed(4),x.used?'Oui':'Non',x.usedDate||''])];let s='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download='historique_mazout_pellets.csv';a.click();URL.revokeObjectURL(a.href)}
 
 function backup(){
@@ -266,5 +296,5 @@ function restoreBackup(event){
  };
  reader.readAsText(file);
 }
-draw();drawAnnual();
+draw();drawAnnual();drawPelletConsumption();
 </script></body></html>
